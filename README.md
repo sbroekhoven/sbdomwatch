@@ -22,7 +22,7 @@ The service listens on `127.0.0.1:8480` only. Use the CLI inside the container:
 
 ```sh
 docker compose exec sbdomwatch sbdomwatch add degir0.com --template candidate \
-  --reason "seen in CT, profile degiro" --origin typosquat --tag profile=degiro
+  --reason "seen in CT, profile company-name" --origin typosquat --tag profile=company-name
 docker compose exec sbdomwatch sbdomwatch ls
 ```
 
@@ -196,7 +196,7 @@ and types. `GET /healthz` needs no token.
 
 ```sh
 curl -s -H "Authorization: Bearer $SBDOMWATCH_TOKEN" -H "X-Actor: sbsquat" \
-  -d '{"domain":"degir0.com","template":"candidate","reason":"permutation of degiro.nl","origin":"typosquat"}' \
+  -d '{"domain":"c0mpany-name.com","template":"candidate","reason":"permutation of company-name.nl","origin":"typosquat"}' \
   http://127.0.0.1:8480/v1/watches
 ```
 
