@@ -4,7 +4,7 @@
 
 # The build stage runs on the builder's own platform and cross-compiles for
 # the target, so multi-arch images need no emulation for the Go build.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24 AS build
 ENV GOWORK=off
 WORKDIR /src
 COPY go.mod go.sum ./
