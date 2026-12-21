@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" \
       -o /out/sbdomwatch ./cmd/sbdomwatch
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 RUN apk add --no-cache ca-certificates tzdata \
  && addgroup -S -g 10001 sbdomwatch \
  && adduser -S -D -H -u 10001 -G sbdomwatch -s /sbin/nologin sbdomwatch \
